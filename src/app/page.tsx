@@ -128,7 +128,7 @@ export default function Home() {
       buttonText: "Об услуге",
       buttonLink: "/services/ozone-therapy",
       buttonColor: "#13735A",
-      image: "/images/yslugi/ozone-therapy.webp"
+      image: "/images/seasonal/ozone-winter-budko-v1.webp"
     },
     {
       title: KDL_PROMOTION.title,
