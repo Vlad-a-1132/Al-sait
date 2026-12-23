@@ -72,6 +72,11 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: '/promo/promo-2',
+        destination: '/promo',
+        permanent: true,
+      },
+      {
         source: '/images/documents/novejshij-dogovor-a-s.docx',
         destination: '/images/documents/dogovor-ob-okazanii-platnyh-medicinskih-uslug-s-01-09-2026.docx',
         permanent: true,

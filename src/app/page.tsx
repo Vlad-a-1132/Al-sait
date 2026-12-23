@@ -160,13 +160,6 @@ export default function Home() {
       image: "/images/slides/1-kt.webp"
     },
     {
-      title: "Комплексное ультразвуковое исследование для женщин",
-      buttonText: "Подробнее",
-      buttonLink: "/promo/promo-2",
-      buttonColor: "#13AB7B",
-      image: "/images/slides/yzi.webp"
-    },
-    {
       title: "Скидки для пенсионеров и многодетных",
       buttonText: "Подробнее",
       buttonLink: "/promo/promo-3",

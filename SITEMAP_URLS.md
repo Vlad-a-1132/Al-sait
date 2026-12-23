@@ -213,10 +213,9 @@ https://altamed-c.ru/blog/vedenie-beremennosti-v-odintsovo
 https://altamed-c.ru/blog/vnutrimatochnaya-spiral-ustanovka-i-udalenie
 https://altamed-c.ru/blog/vydeleniya-zud-zhzhenie-kogda-k-ginekologu
 
-## Promo (5)
+## Promo (4)
 
 https://altamed-c.ru/promo/promo-1
-https://altamed-c.ru/promo/promo-2
 https://altamed-c.ru/promo/promo-3
 https://altamed-c.ru/promo/promo-4
 https://altamed-c.ru/promo/promo-5

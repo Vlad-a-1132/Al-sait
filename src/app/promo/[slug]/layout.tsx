@@ -6,7 +6,6 @@ import { LAB_PROMOTION } from '@/data/lab-promotion';
 export function generateStaticParams() {
   return [
     { slug: 'promo-1' },
-    { slug: 'promo-2' },
     { slug: 'promo-3' },
     { slug: 'promo-4' },
     { slug: 'promo-5' },
@@ -26,11 +25,6 @@ const promotionsData: Record<string, {
     title: 'Скидки на компьютерную томографию',
     description: 'Скидки на КТ в Одинцово - Понедельник, Среда, Пятница 20%, Суббота 25%. Запись на компьютерную томографию в медицинском центре Альтамед-с.',
     image: '/images/slides/1-kt.webp',
-  },
-  'promo-2': {
-    title: 'Комплексное ультразвуковое исследование для женщин',
-    description: 'Комплексное УЗИ для женщин в Одинцово - УЗИ органов малого таза + молочных желез + щитовидной железы за 5200 ₽. Экономия 1000 рублей.',
-    image: '/images/slides/yzi.webp',
   },
   'promo-3': {
     title: 'Скидки для пенсионеров и многодетных',

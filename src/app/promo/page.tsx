@@ -62,16 +62,6 @@ export default function PromoPage() {
       description: "Понедельник, Среда, Пятница – 20%, Суббота – 25%"
     },
     {
-      id: "promo-2",
-      slug: "promo-2",
-      category: "diagnostics",
-      image: "/images/slides/yzi.webp",
-      startDate: "01.10.2025",
-      endDate: "31.12.2025",
-      title: "Комплексное ультразвуковое исследование для женщин",
-      description: "УЗИ органов малого таза + молочных желез + щитовидной железы. Цена: 5200 ₽ (было 6200 ₽)"
-    },
-    {
       id: "promo-3",
       slug: "promo-3",
       category: "consultations",

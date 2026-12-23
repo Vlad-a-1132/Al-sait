@@ -305,7 +305,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Динамические страницы акций
   const promoPages: MetadataRoute.Sitemap = [
     { id: 1, slug: 'promo-1' },
-    { id: 2, slug: 'promo-2' },
     { id: 3, slug: 'promo-3' },
     { id: 4, slug: 'promo-4' },
     { id: 5, slug: 'promo-5' },
