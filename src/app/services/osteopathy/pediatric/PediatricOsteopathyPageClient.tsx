@@ -1,5 +1,6 @@
 "use client";
 
+import ServiceOffers from "@/components/ServiceOffers";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
@@ -139,6 +140,8 @@ export default function PediatricOsteopathyPageClient() {
           </div>
         </div>
       </section>
+
+      <ServiceOffers direction="pediatric-consult" />
 
       <section className="relative mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
         <motion.div {...fadeUp} className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">

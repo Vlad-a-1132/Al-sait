@@ -1,3 +1,4 @@
+import ServiceOffers, { ArticleOfferBadge } from "@/components/ServiceOffers";
 import Image from "next/image";
 
 export type BlogDirection =
@@ -234,6 +235,7 @@ export default function BlogIndexClient({
           </div>
         )}
 
+        {dir !== "all" && <ServiceOffers topic={dir} inset />}
         <div id="statyi" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 scroll-mt-24">
           {visiblePosts.map((a, index) => (
             <a
@@ -499,6 +501,7 @@ export default function BlogIndexClient({
                       >
                         {a.title}
                       </h2>
+                    <ArticleOfferBadge url={a.url} direction={a.direction} />
                     </div>
                     <div
                       className={[
@@ -583,6 +586,7 @@ export default function BlogIndexClient({
                       </span>
                     </div>
                     <h2 className="font-bold text-gray-900 mb-2 text-sm uppercase tracking-wide leading-snug line-clamp-2">{a.title}</h2>
+                    <ArticleOfferBadge url={a.url} direction={a.direction} />
                     <p className="text-gray-500 text-sm mb-4 line-clamp-2 flex-1">{a.desc}</p>
                     <span className="w-full py-2.5 px-4 text-center border-2 border-teal-700 text-teal-700 font-medium text-sm rounded-lg hover:bg-teal-50 transition">
                       Читать подробнее

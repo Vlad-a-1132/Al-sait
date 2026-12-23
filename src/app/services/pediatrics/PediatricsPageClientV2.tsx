@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import PediatricOffers, { MobileOfferLink } from "@/components/PediatricOffers";
 import PediatricsPageClient, {
   type PediatricsServiceRow,
   PediatricsPricesSection,
@@ -83,11 +84,11 @@ export default function PediatricsPageClientV2({ serviceRows }: Props) {
 
   return (
     <div className="pediatrics-v2">
-      <section className="relative bg-gradient-to-br from-emerald-50 via-white to-white overflow-hidden">
+      <section className="relative bg-gradient-to-br from-emerald-50 via-white to-white overflow-clip">
         <div aria-hidden className="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full bg-emerald-200/30 blur-3xl" />
         <div aria-hidden className="pointer-events-none absolute -bottom-28 -right-28 h-72 w-72 rounded-full bg-teal-200/30 blur-3xl" />
 
-        <div className="mx-auto px-4 py-10 sm:py-12 md:py-16" style={{ maxWidth: "83rem" }}>
+        <div className="mx-auto px-4 py-8 md:pb-12" style={{ maxWidth: "83rem" }}>
           <nav aria-label="breadcrumb" className="mb-4 text-sm text-gray-600">
             <ol className="flex flex-wrap items-center gap-2">
               <li>
@@ -148,8 +149,8 @@ export default function PediatricsPageClientV2({ serviceRows }: Props) {
               </div>
             </div>
 
-            <div className="relative order-first lg:order-none">
-              <div className="relative aspect-[4/3] max-h-[280px] sm:max-h-[360px] lg:max-h-none rounded-3xl overflow-hidden shadow-xl ring-1 ring-black/5">
+            <div className="contents lg:block">
+              <div className="relative order-first aspect-[4/3] max-h-[280px] sm:max-h-[360px] lg:aspect-[2/1] rounded-3xl overflow-hidden shadow-xl ring-1 ring-black/5">
                 <Image
                   src="/images/yslugi/Pediatrician.webp"
                   alt="Педиатрия в Альтамед‑С"
@@ -160,7 +161,9 @@ export default function PediatricsPageClientV2({ serviceRows }: Props) {
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 80vw, 1200px"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-black/10 to-transparent" />
+                <MobileOfferLink />
               </div>
+              <PediatricOffers page="pediatrics" />
             </div>
           </div>
         </div>

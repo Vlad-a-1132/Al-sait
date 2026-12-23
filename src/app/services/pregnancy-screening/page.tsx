@@ -1,5 +1,6 @@
 "use client";
 
+import ServiceOffers from "@/components/ServiceOffers";
 import { useState } from "react";
 import Link from "next/link";
 import AppointmentForm from '@/components/AppointmentForm';
@@ -165,6 +166,8 @@ export default function PregnancyScreeningPage() {
           </div>
         </div>
       </main>
+
+      <ServiceOffers direction="pregnancy" />
 
       {/* Три скрининга */}
       <section className="py-12 bg-gray-50">

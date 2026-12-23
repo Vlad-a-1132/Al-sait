@@ -1,5 +1,6 @@
 "use client";
 
+import ServiceOffers from "@/components/ServiceOffers";
 import Image from "next/image";
 import Link from "next/link";
 import OtolaryngologyPageClient, { OtolaryngologyPricesSection, type OtolaryngologyServiceRow } from "./OtolaryngologyPageClient";
@@ -159,6 +160,8 @@ export default function OtolaryngologyPageClientV2({ serviceRows }: Props) {
           </div>
         </div>
       </section>
+
+      <ServiceOffers direction="otolaryngology" />
 
       <section className="py-12 bg-gray-50" aria-labelledby="lor-why-altamed">
         <div className="mx-auto px-4" style={{ maxWidth: "83rem" }}>

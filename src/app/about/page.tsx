@@ -1,5 +1,6 @@
 'use client';
 
+import ServiceOffers, { ArticleOfferBadge } from "@/components/ServiceOffers";
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState, useEffect, Suspense } from 'react';
@@ -1504,14 +1505,14 @@ function PatientInfoSection() {
 function AboutPageContent() {
   const searchParams = useSearchParams();
   const urlSection = searchParams.get('section');
-  const initialSection = urlSection === 'reviews' || urlSection === 'patient-info' || urlSection === 'personal-data' ? urlSection : 'photogallery';
+  const initialSection = urlSection === 'news' || urlSection === 'reviews' || urlSection === 'patient-info' || urlSection === 'personal-data' ? urlSection : 'photogallery';
   const [activeSection, setActiveSection] = useState(initialSection);
-  const [pressTab, setPressTab] = useState<'news' | 'articles' | 'media'>('articles');
+  const [pressTab, setPressTab] = useState<'news' | 'articles' | 'media'>('news');
 
   // Проверяем, есть ли якорь в URL
   useEffect(() => {
     const section = searchParams.get('section');
-    if (section === 'reviews' || section === 'patient-info' || section === 'photogallery' || section === 'personal-data') {
+    if (section === 'news' || section === 'reviews' || section === 'patient-info' || section === 'photogallery' || section === 'personal-data') {
       setActiveSection(section);
     }
   }, [searchParams]);
@@ -1549,6 +1550,7 @@ function AboutPageContent() {
                 }} className="w-full min-h-[48px] rounded-xl border border-gray-200 bg-white px-3 text-base text-gray-900">
                   <option value="photogallery">Фотогалерея</option>
                   <option value="blog">Блог</option>
+                  <option value="news">Пресс-центр</option>
                   <option value="vacancies">Вакансии</option>
                   <option value="reviews">Отзывы</option>
                   <option value="branches">Филиалы</option>
@@ -1570,6 +1572,10 @@ function AboutPageContent() {
                     }`}
                   >
                     Фотогалерея
+                  </button>
+                  <button type="button" onClick={() => setActiveSection('news')}
+                    className={`w-full text-left px-4 py-3 rounded-lg transition-colors ${activeSection === "news" ? "bg-emerald-500 text-white" : "text-gray-700 hover:bg-gray-100"}`}>
+                    Пресс-центр
                   </button>
                   <a
                     href="/blog"
@@ -1670,11 +1676,11 @@ function AboutPageContent() {
 
               {/* Пресс-центр: Новости / Статьи / СМИ */}
               {activeSection === 'news' && (
-                <div className="bg-white rounded-lg shadow-md p-6">
+                <div className="bg-white rounded-lg shadow-md p-2 sm:p-6">
                   <h2 className="text-2xl md:text-3xl font-bold text-black mb-6">Пресс-центр</h2>
 
                   {/* Навигационные табы */}
-                  <div className="flex space-x-3 mb-6">
+                  <div className="flex flex-wrap gap-1 sm:gap-3 mb-4 text-sm sm:text-base [&>button]:px-3 sm:[&>button]:px-6">
                     <button
                       type="button"
                       onClick={() => setPressTab('news')}
@@ -1707,6 +1713,7 @@ function AboutPageContent() {
                           </div>
                           <div className="flex flex-col flex-1 p-4">
                             <h3 className="font-bold text-gray-900 mb-2 text-sm uppercase tracking-wide leading-snug line-clamp-2">{a.title}</h3>
+                            <ArticleOfferBadge url={a.url} direction="gynecology" />
                             <p className="text-gray-600 text-sm mb-4 line-clamp-2 flex-1">{a.desc}</p>
                             <span className="text-emerald-600 font-medium text-sm hover:underline">
                               Подробнее
@@ -1719,6 +1726,7 @@ function AboutPageContent() {
 
                   {pressTab === 'news' && (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6">
+                      <div className="col-span-full"><ServiceOffers direction="pediatrics" inset /></div>
                       <div className="bg-gray-50 rounded-[20px] overflow-hidden">
                         <div className="relative">
                           <div className="w-full h-[180px] overflow-hidden">
@@ -1729,7 +1737,7 @@ function AboutPageContent() {
                         <div className="p-4">
                           <h3 className="font-bold text-lg mb-2 line-clamp-2">Иванова Ольга Юрьевна посетила XXVI Конгресс педиатров России</h3>
                           <p className="text-sm text-gray-700 mb-4 line-clamp-3">ВРАЧ СУРДОЛОГ – ОТОРИНОЛАРИНГОЛОГ. Участвовала в научной программе XXVI Конгресса педиатров России с международным участием «Актуальные проблемы педиатрии»</p>
-                          <span className="text-black font-medium">Подробнее</span>
+                          <Link href="/services/pediatrics#child-offers" className="font-semibold text-teal-800 hover:underline">Акции для детей →</Link>
                         </div>
                       </div>
                       <div className="bg-gray-50 rounded-[20px] overflow-hidden">

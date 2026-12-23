@@ -1,5 +1,6 @@
 "use client";
 
+import ServiceOffers, { ServiceOfferBadge } from "@/components/ServiceOffers";
 import { useState } from "react";
 import Link from "next/link";
 import AppointmentForm from '@/components/AppointmentForm';
@@ -259,6 +260,8 @@ export default function DiagnosticsPage() {
         </div>
       </main>
 
+      <ServiceOffers direction="diagnostics" />
+
       {/* Services Grid */}
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -290,6 +293,7 @@ export default function DiagnosticsPage() {
                     <h3 className="text-xl font-semibold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors">
                       {service.title}
                     </h3>
+                    <ServiceOfferBadge url={service.link} />
                     <p className="text-gray-600 leading-relaxed mb-4">
                       {service.description}
                     </p>

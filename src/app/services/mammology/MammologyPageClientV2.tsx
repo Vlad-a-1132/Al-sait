@@ -1,5 +1,6 @@
 "use client";
 
+import ServiceOffers from "@/components/ServiceOffers";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -201,6 +202,8 @@ export default function MammologyPageClientV2({ serviceRows }: Props) {
           </div>
         </div>
       </section>
+
+      <ServiceOffers direction="mammology" />
 
       <section className="py-12 bg-white" aria-labelledby="mammology-doctors">
         <div className="mx-auto px-4" style={{ maxWidth: "83rem" }}>

@@ -1,5 +1,6 @@
 "use client";
 
+import ServiceOffers from "@/components/ServiceOffers";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -209,6 +210,8 @@ export default function AllergologyPageClient({ serviceRows, lysenko }: Props) {
             </div>
           </div>
         </section>
+
+        <ServiceOffers direction="allergology" />
 
       {/* Почему Альтамед-С*/}
       <section className="py-12 bg-gray-50">

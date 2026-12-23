@@ -1,5 +1,6 @@
 "use client";
 
+import ServiceOffers, { ServiceOfferBadge } from "@/components/ServiceOffers";
 import Link from 'next/link';
 import Image from 'next/image';
 import AppointmentForm from '@/components/AppointmentForm';
@@ -1034,6 +1035,7 @@ export default function ServicesPage() {
                       <h3 className="text-xs md:text-sm font-medium text-gray-900 group-hover:text-emerald-700 transition-colors duration-300">
                         {service.title}
                       </h3>
+                      <ServiceOfferBadge url="/services/pediatrics" short />
                     </div>
                     <svg className="w-4 h-4 md:w-5 md:h-5 text-gray-400 group-hover:text-white group-hover:bg-emerald-500 rounded-full p-1 transition-all duration-300 flex-shrink-0 mr-2 md:mr-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -1321,6 +1323,7 @@ export default function ServicesPage() {
           <h2 className="text-2xl font-bold text-gray-900 mb-8">
             Диагностические услуги
           </h2>
+          <ServiceOffers direction="diagnostics" inset />
           
           {/* Первый ряд - большие карточки с изображениями */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 mb-6">
@@ -1361,6 +1364,7 @@ export default function ServicesPage() {
                   <h3 className="text-base md:text-lg font-semibold text-gray-900 group-hover:text-emerald-700 transition-colors duration-300">
                     Лабораторные анализы
                   </h3>
+                  <ServiceOfferBadge url="/services/lab-tests" />
                 </div>
                 <div className="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center group-hover:bg-emerald-500 group-hover:text-white transition-all duration-300">
                   <svg className="w-4 h-4 text-gray-400 group-hover:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -1401,6 +1405,7 @@ export default function ServicesPage() {
               <div className="flex items-center justify-between">
                 <h3 className="text-xs md:text-sm font-medium text-gray-900 group-hover:text-emerald-700 transition-colors duration-300">
                   УЗИ
+                  <span className="block"><ServiceOfferBadge url="/services/ultrasound" /></span>
                 </h3>
                 <div className="w-5 h-5 md:w-6 md:h-6 bg-gray-100 rounded-full flex items-center justify-center group-hover:bg-emerald-500 group-hover:text-white transition-all duration-300">
                   <svg className="w-2 h-2 md:w-3 md:h-3 text-gray-400 group-hover:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">

@@ -1,3 +1,4 @@
+import ServiceOffers from "@/components/ServiceOffers";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -110,6 +111,8 @@ export default function NeurologyArticlePage({ slug }: { slug: string }) {
           </div>
         </div>
       </section>
+
+      <ServiceOffers article={slug} topic="neurology" />
 
       <section className="py-10 sm:py-12 bg-white">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6">

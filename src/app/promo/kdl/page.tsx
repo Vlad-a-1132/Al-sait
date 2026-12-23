@@ -60,7 +60,7 @@ export default function KdlPromoPage() {
 
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {KDL_OFFERS.map((offer) => (
-              <article key={offer.id} data-kdl-offer={offer.id} className="flex min-w-0 flex-col overflow-hidden rounded-md border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-md">
+              <article key={offer.id} id={offer.id} data-kdl-offer={offer.id} className="flex min-w-0 scroll-mt-40 flex-col overflow-hidden rounded-md border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-md">
                 <a
                   href={kdlPoster(offer.id)}
                   target="_blank"

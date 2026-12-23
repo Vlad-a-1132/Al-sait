@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import PediatricOffers, { MobileOfferLink, programForService, ProgramLink } from "@/components/PediatricOffers";
 import { CONTACT_PHONE, CONTACT_PHONE_LINK, ODINTSOVO_BRANCHES } from "@/data/branches";
 
 export type UltrasoundServiceRow = {
@@ -129,12 +130,12 @@ export default function UltrasoundPageClient({ serviceRows, doctors }: Props) {
 
   return (
     <div className="flex flex-col min-h-full bg-white mx-auto">
-      <main className="min-h-screen pt-20 md:pt-0">
-        <section className="relative bg-gradient-to-br from-emerald-50 via-white to-white overflow-hidden">
+      <main className="min-h-screen">
+        <section className="relative bg-gradient-to-br from-emerald-50 via-white to-white overflow-clip">
           <div aria-hidden className="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full bg-emerald-200/30 blur-3xl" />
           <div aria-hidden className="pointer-events-none absolute -bottom-28 -right-28 h-72 w-72 rounded-full bg-teal-200/30 blur-3xl" />
 
-          <div className="mx-auto px-4 py-10 sm:py-12 md:py-16" style={{ maxWidth: "83rem" }}>
+          <div className="mx-auto px-4 py-8 md:pb-12" style={{ maxWidth: "83rem" }}>
             <nav aria-label="breadcrumb" className="mb-4 text-sm text-gray-600">
               <ol className="flex flex-wrap items-center gap-2">
                 <li>
@@ -193,8 +194,8 @@ export default function UltrasoundPageClient({ serviceRows, doctors }: Props) {
                 </div>
               </div>
 
-              <div className="relative order-first lg:order-none">
-                <div className="relative aspect-[4/3] max-h-[280px] sm:max-h-[360px] lg:max-h-none rounded-3xl overflow-hidden shadow-xl ring-1 ring-black/5">
+              <div className="contents lg:block">
+                <div className="relative order-first aspect-[4/3] max-h-[280px] sm:max-h-[360px] lg:aspect-[2/1] rounded-3xl overflow-hidden shadow-xl ring-1 ring-black/5">
                   <Image
                     src="/images/img diagnostika/yzi.webp"
                     alt="УЗИ в Альтамед‑С"
@@ -205,7 +206,9 @@ export default function UltrasoundPageClient({ serviceRows, doctors }: Props) {
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 80vw, 1200px"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-black/10 to-transparent" />
+                  <MobileOfferLink />
                 </div>
+                <PediatricOffers page="ultrasound" />
               </div>
             </div>
           </div>
@@ -256,12 +259,16 @@ export default function UltrasoundPageClient({ serviceRows, doctors }: Props) {
             <div className="mb-6">
               <h3 className="font-semibold text-gray-900 mb-3">Популярные исследования</h3>
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {keyPrices.map((s) => (
-                  <div key={s.key} className="rounded-xl p-4 bg-white border border-gray-100 shadow-sm">
-                    <p className="text-gray-800 font-medium leading-snug mb-1">{s.name}</p>
-                    <p className="text-gray-900 font-bold mb-0">{normalizePriceForUi(s)}</p>
-                  </div>
-                ))}
+                {keyPrices.map((s) => {
+                  const program = programForService(s.code);
+                  return (
+                    <div key={s.key} className="rounded-xl p-4 bg-white border border-gray-100 shadow-sm">
+                      <p className="text-gray-800 font-medium leading-snug mb-1">{s.name}</p>
+                      <p className="text-gray-900 font-bold mb-0">{normalizePriceForUi(s)}</p>
+                      {program && <ProgramLink program={program} />}
+                    </div>
+                  );
+                })}
               </div>
             </div>
 
@@ -283,14 +290,20 @@ export default function UltrasoundPageClient({ serviceRows, doctors }: Props) {
                       </tr>
                     </thead>
                     <tbody>
-                      {serviceRows.map((s, i) => (
-                        <tr key={s.key} className={i % 2 === 0 ? "bg-white" : "bg-gray-50/80"}>
-                          <td className="py-3.5 px-3 sm:px-4 text-gray-800 leading-snug break-words">{s.name}</td>
-                          <td className="py-3.5 px-3 sm:px-4 text-right font-semibold text-gray-900 whitespace-nowrap">
-                            {normalizePriceForUi(s)}
-                          </td>
-                        </tr>
-                      ))}
+                      {serviceRows.map((s, i) => {
+                        const program = programForService(s.code);
+                        return (
+                          <tr key={s.key} className={program ? "bg-emerald-50/70" : i % 2 === 0 ? "bg-white" : "bg-gray-50/80"}>
+                            <td className="py-3.5 px-3 sm:px-4 text-gray-800 leading-snug break-words">
+                              {s.name}
+                              {program && <ProgramLink program={program} />}
+                            </td>
+                            <td className="py-3.5 px-3 sm:px-4 text-right font-semibold text-gray-900 whitespace-nowrap">
+                              {normalizePriceForUi(s)}
+                            </td>
+                          </tr>
+                        );
+                      })}
                     </tbody>
                   </table>
                 </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import ServiceOffers from "@/components/ServiceOffers";
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -183,6 +184,8 @@ export default function TherapyPageClient({ serviceRows }: Props) {
           </div>
         </div>
       </main>
+
+      <ServiceOffers direction="therapy" />
 
       {/* Почему Альтамед-С*/}
       <section className="py-12 bg-gray-50">

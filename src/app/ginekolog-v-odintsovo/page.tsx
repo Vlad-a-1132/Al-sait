@@ -1,5 +1,6 @@
 'use client';
 
+import ServiceOffers from "@/components/ServiceOffers";
 import { useEffect, useMemo, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -946,6 +947,8 @@ export default function TestGinoPage() {
           </div>
         </div>
       </section>
+
+      <ServiceOffers direction="gynecology" />
 
       {/* Почему обращаются в Альтамед-С */}
       <section className="py-8 sm:py-12 bg-white">

@@ -1,5 +1,6 @@
 'use client';
 
+import { ServiceOfferBadge } from "@/components/ServiceOffers";
 import Link from 'next/link';
 import Image from 'next/image';
 import { useState, useMemo, useEffect } from 'react';
@@ -277,6 +278,7 @@ export default function DoctorsPage() {
                         {doctor.specialization}
                       </span>
                     )}
+                    {["УЗИ", "Педиатр"].includes(doctor.specialization) && <div><ServiceOfferBadge url={doctor.specialization === "УЗИ" ? "/services/ultrasound" : "/services/pediatrics"} /></div>}
                   </div>
 
                   {/* Location */}

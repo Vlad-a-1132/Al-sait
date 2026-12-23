@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import AppointmentForm from '@/components/AppointmentForm';
+import { programForService, ProgramLink } from '@/components/PediatricOffers';
 
 export type PediatricsServiceRow = {
   key: string;
@@ -125,14 +126,20 @@ export function PediatricsPricesSection({ serviceRows }: { serviceRows: Pediatri
                   </tr>
                 </thead>
                 <tbody>
-                  {serviceRows.map((s, i) => (
-                    <tr key={s.key} className={i % 2 === 0 ? 'bg-white' : 'bg-gray-50/80'}>
-                      <td className="py-3.5 px-3 sm:px-4 text-gray-800 leading-snug break-words">{s.name}</td>
-                      <td className="py-3.5 px-3 sm:px-4 text-right font-semibold text-gray-900 whitespace-nowrap">
-                        {normalizePriceForUi(s)}
-                      </td>
-                    </tr>
-                  ))}
+                  {serviceRows.map((s, i) => {
+                    const program = programForService(s.code);
+                    return (
+                      <tr key={s.key} className={program ? 'bg-emerald-50/70' : i % 2 === 0 ? 'bg-white' : 'bg-gray-50/80'}>
+                        <td className="py-3.5 px-3 sm:px-4 text-gray-800 leading-snug break-words">
+                          {s.name}
+                          {program && <ProgramLink program={program} />}
+                        </td>
+                        <td className="py-3.5 px-3 sm:px-4 text-right font-semibold text-gray-900 whitespace-nowrap">
+                          {normalizePriceForUi(s)}
+                        </td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>

@@ -1,3 +1,4 @@
+import ServiceOffers, { ArticleOfferBadge } from "@/components/ServiceOffers";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -67,6 +68,8 @@ export default function BlogTopicPage({ params }: { params: { slug: string } }) 
         </div>
       </section>
 
+      <ServiceOffers topic={params.slug} />
+
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="mb-7 flex flex-wrap items-end justify-between gap-3">
           <div><p className="text-sm font-semibold text-emerald-700">{topic.articles.length} материалов</p><h2 className="mt-1 text-3xl font-bold text-gray-950">Статьи по теме</h2></div>
@@ -80,6 +83,7 @@ export default function BlogTopicPage({ params }: { params: { slug: string } }) 
               </div>
               <div className="p-5">
                 <h3 className="text-lg font-bold leading-snug text-gray-950 group-hover:text-emerald-700">{article.title}</h3>
+                <ArticleOfferBadge url={article.url} direction={params.slug} />
                 <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-gray-600">{article.desc}</p>
                 <span className="mt-4 inline-flex font-semibold text-emerald-700">Читать статью →</span>
               </div>

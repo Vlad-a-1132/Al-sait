@@ -1,3 +1,4 @@
+import ServiceOffers from "@/components/ServiceOffers";
 import Link from "next/link";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -240,6 +241,8 @@ export default async function DieteticsPage() {
           </div>
         </div>
       </section>
+
+      <ServiceOffers direction="dietetics" />
 
       <section className="py-12 bg-white">
         <div className="mx-auto px-4" style={{ maxWidth: "83rem" }}>

@@ -1,5 +1,6 @@
 "use client";
 
+import ServiceOffers from "@/components/ServiceOffers";
 import Image from "next/image";
 import Link from "next/link";
 import DermatologyPageClient, { DermatologyPricesSection, type DermatologyServiceRow } from "./DermatologyPageClient";
@@ -186,6 +187,8 @@ export default function DermatologyPageClientV2({ serviceRows }: Props) {
           </div>
         </div>
       </section>
+
+      <ServiceOffers direction="dermatology" />
 
       <section className="py-12 bg-gray-50" aria-labelledby="derm-why-altamed">
         <div className="mx-auto px-4" style={{ maxWidth: "83rem" }}>

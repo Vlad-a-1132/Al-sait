@@ -1,5 +1,6 @@
 "use client";
 
+import ServiceOffers from "@/components/ServiceOffers";
 import Image from "next/image";
 import { labEvent } from "@/lib/lab-events";
 import Link from "next/link";
@@ -32,7 +33,7 @@ function CheckIcon() {
   );
 }
 
-export default function ImmersivePrioritySeoArticlePage({ article }: { article: PrioritySeoArticle }) {
+export default function ImmersivePrioritySeoArticlePage({ article, slug }: { article: PrioritySeoArticle; slug: string }) {
   const isLabArticle = article.direction === "lab-tests";
   const reduceMotion = Boolean(useReducedMotion());
   const heroRef = useRef<HTMLElement>(null);
@@ -215,6 +216,8 @@ export default function ImmersivePrioritySeoArticlePage({ article }: { article: 
           </div>
         </div>
       </section>
+
+      <ServiceOffers article={slug} topic={article.direction} />
 
       <main>
         <section className="mx-auto max-w-[1400px] px-4 py-16 sm:px-6 sm:py-24">

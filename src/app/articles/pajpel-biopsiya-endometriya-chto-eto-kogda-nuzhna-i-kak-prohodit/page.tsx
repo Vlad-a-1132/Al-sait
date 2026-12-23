@@ -1,3 +1,4 @@
+import ServiceOffers from "@/components/ServiceOffers";
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -84,6 +85,8 @@ export default function ArticlePajpelBiopsiya() {
           </div>
         </div>
       </section>
+
+      <ServiceOffers article="pajpel-biopsiya-endometriya-chto-eto-kogda-nuzhna-i-kak-prohodit" />
 
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 py-10 sm:py-12">
         <div className="prose prose-lg max-w-none prose-headings:font-bold prose-headings:text-gray-900 prose-p:text-gray-700 prose-p:leading-relaxed prose-li:text-gray-700 prose-a:text-emerald-600 prose-a:no-underline hover:prose-a:underline">

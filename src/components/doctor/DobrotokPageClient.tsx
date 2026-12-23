@@ -1,5 +1,6 @@
 "use client";
 
+import ServiceOffers from "@/components/ServiceOffers";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
@@ -226,6 +227,8 @@ export default function DobrotokPageClient({ doctor }: DobrotokPageClientProps) 
           </motion.div>
         </div>
       </section>
+
+      <ServiceOffers direction="pediatrics" />
 
       <nav aria-label="Навигация по странице врача" className="sticky top-0 z-30 border-b border-[#dce7e1] bg-[#f8fbf9]/90 backdrop-blur-xl">
         <div className="mx-auto flex max-w-[1280px] gap-7 overflow-x-auto px-5 py-4 text-sm font-medium text-[#4e635e] sm:px-8 lg:px-12">

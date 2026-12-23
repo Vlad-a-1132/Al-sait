@@ -1,5 +1,6 @@
 "use client";
 
+import ServiceOffers from "@/components/ServiceOffers";
 import { useState, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -215,6 +216,8 @@ export default function CardiologyPageClientV2({ serviceRows }: Props) {
           </div>
         </div>
       </section>
+
+      <ServiceOffers direction="cardiology" />
 
       <section className="py-12 bg-white" aria-labelledby="cardio-doctors">
         <div className="mx-auto px-4" style={{ maxWidth: "83rem" }}>

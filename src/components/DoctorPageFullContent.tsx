@@ -1,5 +1,6 @@
 "use client";
 
+import ServiceOffers from "@/components/ServiceOffers";
 import Image from "next/image";
 import Link from "next/link";
 import AppointmentForm from "@/components/AppointmentForm";
@@ -184,6 +185,9 @@ export default function DoctorPageFullContent({
       </div>
 
       {/* Specialization Section */}
+      {doctor.specialization === "Педиатр" && <ServiceOffers direction="pediatrics" />}
+      {doctor.specialization === "УЗИ" && <ServiceOffers direction="ultrasound" />}
+
       <section className="mt-8 bg-white rounded-2xl shadow-lg p-6">
         <h2 className="text-2xl font-bold text-gray-900 mb-4">
           Специализация

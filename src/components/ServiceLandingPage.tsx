@@ -1,3 +1,4 @@
+import ServiceOffers from "@/components/ServiceOffers";
 import Image from "next/image";
 import Link from "next/link";
 import AppointmentForm from "@/components/AppointmentForm";
@@ -111,6 +112,8 @@ export default function ServiceLandingPage(props: ServiceLandingPageProps) {
           </div>
         </div>
       </section>
+
+      {props.canonicalPath === "/services/ozone-therapy" && <ServiceOffers direction="ozone-therapy" />}
 
       <section className="py-8 sm:py-10">
         <div className="mx-auto px-4 sm:px-6" style={{ maxWidth: "83rem" }}>

@@ -1,5 +1,6 @@
 "use client";
 
+import ServiceOffers from "@/components/ServiceOffers";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -123,6 +124,8 @@ export default function EndocrinologyPageClient({ serviceRows }: Props) {
           </div>
         </div>
       </main>
+
+      <ServiceOffers direction="endocrinology" />
 
       {/* Почему Альтамед-С*/}
       <section className="py-12 bg-gray-50">

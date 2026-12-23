@@ -1,5 +1,6 @@
 "use client";
 
+import { ServiceOfferBadge } from "@/components/ServiceOffers";
 import { useState, useEffect, useMemo, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -222,6 +223,7 @@ function SearchContent() {
                         {service.name}
                       </h3>
                       <p className="text-sm text-gray-600">{service.category}</p>
+                      <ServiceOfferBadge url={service.url} />
                     </Link>
                   ))}
                 </div>
@@ -245,6 +247,7 @@ function SearchContent() {
                         {page.title}
                       </h3>
                       <p className="text-sm text-gray-600">{page.description}</p>
+                      <ServiceOfferBadge url={page.url} />
                     </Link>
                   ))}
                 </div>

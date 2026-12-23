@@ -1,5 +1,6 @@
 'use client';
 
+import ServiceOffers from "@/components/ServiceOffers";
 import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -81,6 +82,8 @@ export default function ProfilakticheskiyOsmotrGinekologaOdintsovoPage() {
           </div>
         </div>
       </section>
+
+      <ServiceOffers direction="gynecology" />
 
       {/* Акцент: без жалоб */}
       <section className="py-10 sm:py-12 md:py-14 bg-gray-50/50">

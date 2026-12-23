@@ -1,5 +1,6 @@
 "use client";
 
+import ServiceOffers from "@/components/ServiceOffers";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -156,6 +157,8 @@ export default function ProctologyPageClientV2({ serviceRows }: Props) {
           </div>
         </div>
       </section>
+
+      <ServiceOffers direction="proctology" />
 
       {/* 1. Деликатная проблема */}
       <section className="py-10 bg-slate-50 border-y border-slate-100" aria-labelledby="proctology-delicate-title">

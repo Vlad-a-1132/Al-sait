@@ -1,3 +1,4 @@
+import ServiceOffers from "@/components/ServiceOffers";
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -53,6 +54,8 @@ export function DirectionPageShell({ description, h1, breadcrumb, children, rela
           </div>
         </div>
       </section>
+
+      <ServiceOffers direction="gynecology" />
 
       <div className="max-w-[1400px] mx-auto px-4 py-8 sm:py-12">
         {children}

@@ -1,5 +1,6 @@
 "use client"
 
+import { ServiceOfferBadge } from "@/components/ServiceOffers";
 import Image from "next/image";
 import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
@@ -490,7 +491,7 @@ export default function Home() {
               </Link>
 
               <Link href="/services/pediatrics" className="bg-[#EEE0EE] p-3 rounded-[20px] flex items-center justify-between h-[80px] relative overflow-hidden">
-                <span className="font-medium text-sm text-gray-800">Педиатрия</span>
+                <span className="font-medium text-sm text-gray-800">Педиатрия<span className="block"><ServiceOfferBadge url="/services/pediatrics" short /></span></span>
                 <svg className="w-4 h-4 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                 </svg>
@@ -598,7 +599,7 @@ export default function Home() {
                 </Link>
                 
                 <Link href="/services/pediatrics" className="bg-[#DBE5F0] p-4 rounded-[20px] flex items-center justify-between w-full md:w-[224px] h-[89px] relative overflow-hidden">
-                  <span className="font-medium text-sm md:text-base">Педиатрия</span>
+                  <span className="font-medium text-sm md:text-base">Педиатрия<span className="block"><ServiceOfferBadge url="/services/pediatrics" short /></span></span>
                   <svg className="w-5 h-5 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                   </svg>
@@ -680,6 +681,7 @@ export default function Home() {
 
                 <Link href="/services/lab-tests" className="bg-gray-50 rounded-[20px] p-3 h-[125px] flex flex-col justify-between w-full">
                   <span className="text-lg font-semibold">Анализы</span>
+                  <ServiceOfferBadge url="/services/lab-tests" short />
                   <div className="w-6 h-6 bg-emerald-500 rounded-full flex items-center justify-center self-end">
                     <svg className="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -762,6 +764,7 @@ export default function Home() {
                 
                   <Link href="/services/lab-tests" className="bg-gray-50 rounded-[20px] p-4 w-full md:w-[279px] h-[116px] relative">
                     <div className="text-lg md:text-xl font-semibold mb-2">Анализы</div>
+                  <ServiceOfferBadge url="/services/lab-tests" short />
                     <p className="text-gray-600 text-sm md:text-base">Быстро и точно</p>
                   <div className="absolute right-4 bottom-4">
                     <div className="w-8 h-8 bg-emerald-500 rounded-full flex items-center justify-center">
@@ -1074,9 +1077,7 @@ export default function Home() {
             <button className="bg-emerald-500 text-white py-2 px-6 rounded-full">
               Новости
             </button>
-            <button className="bg-gray-100 text-black py-2 px-6 rounded-full">
-              Статьи
-            </button>
+            <Link href="/blog" className="bg-gray-100 text-black py-2 px-6 rounded-full">Статьи</Link>
             <button className="bg-gray-100 text-black py-2 px-6 rounded-full">
               СМИ
             </button>
@@ -1108,9 +1109,9 @@ export default function Home() {
 «Актуальные проблемы педиатрии»
 
                 </p>
-                <button className="text-black font-medium">
-                  Подробнее
-                </button>
+                <Link href="/services/pediatrics#child-offers" className="inline-flex items-center gap-2 font-semibold text-teal-800 hover:underline">
+                  Акции для детей <span aria-hidden="true">→</span>
+                </Link>
               </div>
             </div>
             
@@ -1172,12 +1173,12 @@ export default function Home() {
           
           {/* Кнопка "Смотреть все" */}
           <div className="mt-6">
-            <button className="bg-gray-100 text-black py-2 px-6 rounded-full flex items-center">
+            <Link href="/about?section=news" className="inline-flex items-center rounded-full bg-gray-100 px-6 py-2 text-black">
               Смотреть все
               <svg className="w-4 h-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>
-            </button>
+            </Link>
           </div>
         </div>
       </section>

@@ -1,5 +1,6 @@
 'use client';
 
+import ServiceOffers from "@/components/ServiceOffers";
 import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -81,6 +82,8 @@ export default function VedenieBeremennostiOdintsovoPage() {
           </div>
         </div>
       </section>
+
+      <ServiceOffers direction="pregnancy" />
 
       {/* Что доступно */}
       <section className="py-10 sm:py-12 md:py-14 bg-white">

@@ -1,5 +1,6 @@
 'use client';
 
+import ServiceOffers from "@/components/ServiceOffers";
 import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -81,6 +82,8 @@ export default function AkusherGinekologOdintsovoPage() {
           </div>
         </div>
       </section>
+
+      <ServiceOffers direction="gynecology" />
 
       {/* 2. Краткий оффер под hero */}
       <section className="py-10 sm:py-12 md:py-14 bg-white">

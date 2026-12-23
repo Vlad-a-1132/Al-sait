@@ -1,5 +1,6 @@
 "use client";
 
+import ServiceOffers from "@/components/ServiceOffers";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -204,6 +205,8 @@ export default function GastroenterologyPageClient({ serviceRows, doctors }: Pro
             </div>
           </div>
         </section>
+
+        <ServiceOffers direction="gastroenterology" />
 
         {/* Почему Альтамед-С */}
         <section className="py-12 bg-gray-50">

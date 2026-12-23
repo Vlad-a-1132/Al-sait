@@ -33,7 +33,7 @@ export default function PrioritySeoArticlePage({ slug }: { slug: string }) {
   return (
     <article className="min-h-screen bg-white text-gray-900">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <ImmersivePrioritySeoArticlePage article={article} />
+      <ImmersivePrioritySeoArticlePage article={article} slug={slug} />
     </article>
   );
 }

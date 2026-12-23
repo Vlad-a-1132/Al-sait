@@ -1,5 +1,6 @@
 'use client';
 
+import ServiceOffers, { LabOfferBadge } from "@/components/ServiceOffers";
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -205,7 +206,7 @@ export default function LabPreview({ initialData, preview = true, calculator = f
         <div className={s.quickSearch}><span>Например:</span>{['Общий анализ крови', 'Ферритин', 'ТТГ', 'Витамин Д'].map(term => <button key={term} onClick={() => quickSearch(term)}>{term}</button>)}</div>
       </section>
 
-      <Link href={LAB_PROMOTION.href} className={s.promotion}><div className={s.promoHeading}><span className={s.promoIcon}><Icon name="spark" size={22}/></span><div><strong>Забота о себе — с приятной скидкой</strong><span>{LAB_PROMOTION.period}</span></div></div><div className={s.discount}><strong>−20<span>%</span></strong><span>Пн · Ср · Пт</span></div><div className={s.discount}><strong>−25<span>%</span></strong><span>Воскресенье</span></div><div className={s.promoDetails}><span>Без скидки на забор материала</span><span>Условия акции <Icon name="arrow" size={17}/></span></div></Link>
+      {preview ? <Link href={LAB_PROMOTION.href} className={s.promotion}><div className={s.promoHeading}><span className={s.promoIcon}><Icon name="spark" size={22}/></span><div><strong>Забота о себе — с приятной скидкой</strong><span>{LAB_PROMOTION.period}</span></div></div><div className={s.discount}><strong>−20<span>%</span></strong><span>Пн · Ср · Пт</span></div><div className={s.discount}><strong>−25<span>%</span></strong><span>Воскресенье</span></div><div className={s.promoDetails}><span>Без скидки на забор материала</span><span>Условия акции <Icon name="arrow" size={17}/></span></div></Link> : <ServiceOffers direction="catalog" inset />}
 
       <section ref={catalogRef} id="lab-catalog" className={s.catalog} aria-labelledby="catalog-heading">
         <div className={s.results}>
@@ -233,7 +234,7 @@ export default function LabPreview({ initialData, preview = true, calculator = f
               const item = entry.item;
               const added = selection.includes(item.key);
               const label = isQuick ? QUICK_LABELS[item.code] : undefined;
-              return <article key={entry.key} className={`${s.testCard} ${added ? s.testCardAdded : ''}`}><div className={s.testInfo}><button className={s.testName} onClick={() => setDetail(item)}>{label?.title || item.name}</button><span className={s.testCategory}>{label?.hint || (isQuick ? 'Посмотреть исследование' : `Код ${item.code}`)}</span>{studyLinks[priceCode(item.code)] && <Link className={s.studyLink} href={studyLinks[priceCode(item.code)]} prefetch={false}>Подготовка и подробнее →</Link>}</div><div className={s.testAction}><strong>{item.price > 0 ? money(item.price) : 'Уточнить'}</strong><button className={s.addButton} aria-label={`${added ? 'Удалить из списка' : 'Добавить в список'}: ${item.name}`} aria-pressed={added} onClick={() => toggle(item)}><Icon name={added ? 'check' : 'plus'}/></button></div></article>;
+              return <article key={entry.key} className={`${s.testCard} ${added ? s.testCardAdded : ''}`}><div className={s.testInfo}><button className={s.testName} onClick={() => setDetail(item)}>{label?.title || item.name}</button><span className={s.testCategory}>{label?.hint || (isQuick ? 'Посмотреть исследование' : `Код ${item.code}`)}</span>{!preview && <LabOfferBadge name={item.name} linked />}{studyLinks[priceCode(item.code)] && <Link className={s.studyLink} href={studyLinks[priceCode(item.code)]} prefetch={false}>Подготовка и подробнее →</Link>}</div><div className={s.testAction}><strong>{item.price > 0 ? money(item.price) : 'Уточнить'}</strong><button className={s.addButton} aria-label={`${added ? 'Удалить из списка' : 'Добавить в список'}: ${item.name}`} aria-pressed={added} onClick={() => toggle(item)}><Icon name={added ? 'check' : 'plus'}/></button></div></article>;
             })}</div>}
             {entries.length > limit && <button className={s.showMore} onClick={() => setLimit(current => current + PAGE_SIZE)}>Показать ещё {Math.min(PAGE_SIZE, entries.length - limit)}<Icon name="plus" size={18}/></button>}
             <p className={s.catalogFootnote}>Цена указана за исследование. Точный состав и стоимость заказа подтвердит администратор.</p>

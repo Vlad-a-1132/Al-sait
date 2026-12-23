@@ -1,4 +1,7 @@
 export type PediatricPromotionPackage = {
+  tab: string;
+  serviceCode: string;
+  summary: string;
   title: string;
   audience?: string;
   price: string;
@@ -9,6 +12,7 @@ export type PediatricPromotionPackage = {
 export type PediatricPromotion = {
   slug: string;
   category: "pediatrics" | "check-up" | "ultrasound";
+  highlight: { tab: string; title: string; summary: string; serviceCode?: string };
   badge: string;
   image: string;
   imageAlt: string;
@@ -30,6 +34,12 @@ export const PEDIATRIC_PROMOTIONS: PediatricPromotion[] = [
   {
     slug: "pediatr-dlya-samyh-malenkih",
     category: "pediatrics",
+    highlight: {
+      tab: "Педиатр",
+      title: "Приём педиатра для малышей",
+      summary: "После первичного осмотра врач ещё 3 дня отвечает на вопросы родителей онлайн без доплаты.",
+      serviceCode: "B01.031.001",
+    },
     badge: "Педиатр + онлайн-сопровождение",
     image: "/images/promo/pediatrician-baby-consultation.webp",
     imageAlt: "Педиатр беседует с мамой маленького ребёнка",
@@ -71,6 +81,11 @@ export const PEDIATRIC_PROMOTIONS: PediatricPromotion[] = [
   {
     slug: "detskiy-check-up-s-pediatrom",
     category: "check-up",
+    highlight: {
+      tab: "Чек-ап",
+      title: "Детский чек-ап с педиатром",
+      summary: "В программу входят анализы крови и мочи. Педиатр разберёт результаты и даст рекомендации.",
+    },
     badge: "Анализы + рекомендации педиатра",
     image: "/images/promo/pediatric-checkup-recommendations.webp",
     imageAlt: "Педиатр обсуждает результаты обследования с ребёнком и мамой",
@@ -114,6 +129,11 @@ export const PEDIATRIC_PROMOTIONS: PediatricPromotion[] = [
   {
     slug: "uzi-rebenku-s-konsultatsiey-pediatra",
     category: "ultrasound",
+    highlight: {
+      tab: "УЗИ",
+      title: "УЗИ с консультацией педиатра",
+      summary: "На выбор — комплекс для малышей до года или УЗИ гепатобилиарной зоны. Педиатр объяснит результаты.",
+    },
     badge: "УЗИ + консультация педиатра",
     image: "/images/promo/pediatric-ultrasound-package.webp",
     imageAlt: "Врач показывает результаты ультразвукового исследования маме ребёнка",
@@ -130,6 +150,9 @@ export const PEDIATRIC_PROMOTIONS: PediatricPromotion[] = [
     included: [],
     packages: [
       {
+        tab: "До года",
+        serviceCode: "B.03.052.001.001",
+        summary: "УЗИ брюшной полости, почек, мочевого пузыря и тазобедренных суставов, нейросонография и приём педиатра.",
         title: "Комплексное УЗИ внутренних органов",
         audience: "Для детей от рождения до 12 месяцев",
         price: "7 250 ₽",
@@ -142,6 +165,9 @@ export const PEDIATRIC_PROMOTIONS: PediatricPromotion[] = [
         ],
       },
       {
+        tab: "Гепатобилиарная зона",
+        serviceCode: "A04.14.001.003",
+        summary: "УЗИ печени, желчного пузыря, протоков и поджелудочной железы. Педиатр разберёт результаты на приёме.",
         title: "УЗИ гепатобилиарной зоны",
         price: "5 460 ₽",
         description: "Исследование органов гепатобилиарной зоны с последующими рекомендациями педиатра.",
