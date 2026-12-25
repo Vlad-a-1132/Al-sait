@@ -14,6 +14,7 @@ import winterStyles from "@/components/winter/WinterTheme.module.css";
 import WinterOzoneBanner from "@/components/winter/WinterOzoneBanner";
 import promoStyles from "@/components/winter/HomePromotionCards.module.css";
 import ClinicLocationMap from "@/components/ClinicLocationMap";
+import HolidayHoursNotice from "@/components/HolidayHoursNotice";
 
 function PromotionAction({ compact = false }: { compact?: boolean }) {
   return (
@@ -628,6 +629,8 @@ export default function Home() {
       {/* Что Вас интересует с картой */}
       <section id="home-clinics" className="pt-0 pb-4 scroll-mt-36">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl flex flex-col">
+          <HolidayHoursNotice />
+
           <h2 className="text-2xl md:text-3xl font-bold text-black mb-6 text-center md:text-left">
             Что Вас интересует?
           </h2>
